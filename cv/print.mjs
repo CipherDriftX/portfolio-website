@@ -1,4 +1,4 @@
-// The print template for the two CV PDFs. Pure: src/data/cv.ts and
+// The print template for the CV PDFs. Pure: src/data/cv.ts, cv-ml.ts and
 // src/data/site.ts in, one HTML page out. scripts/cv.mjs prints it with
 // Chromium; integrations/cv-check.mjs hashes it so the build stops when the
 // PDFs in public/ are out of date.
@@ -8,14 +8,20 @@
 // badly, so it never comes near the PDFs. Nothing in cv/ is served.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { cv } from "../src/data/cv.ts";
+import { cv as cvAi } from "../src/data/cv.ts";
+import { cvMl } from "../src/data/cv-ml.ts";
 import { site } from "../src/data/site.ts";
 import { inline } from "../src/lib/cv-text.ts";
 
-/** us: US Letter without the photo (US hiring norm). a4: A4 with the photo. */
+/**
+ * us: US Letter without the photo (US hiring norm). a4: A4 with the photo.
+ * ml and ml-a4: the same two prints of the ML CV (src/data/cv-ml.ts).
+ */
 export const variants = {
-  us: { file: "cv.pdf", name: "Aryan-Haghighi-Resume.pdf", desktop: "Aryan-Haghighi-Resume-US.pdf", page: "letter", photo: false },
-  a4: { file: "cv-a4.pdf", name: "Aryan-Haghighi-CV.pdf", desktop: "Aryan-Haghighi-CV.pdf", page: "A4", photo: true },
+  us: { file: "cv.pdf", name: "Aryan-Haghighi-Resume.pdf", desktop: "Aryan-Haghighi-Resume-US.pdf", page: "letter", photo: false, cv: cvAi },
+  a4: { file: "cv-a4.pdf", name: "Aryan-Haghighi-CV.pdf", desktop: "Aryan-Haghighi-CV.pdf", page: "A4", photo: true, cv: cvAi },
+  ml: { file: "cv-ml.pdf", name: "Aryan-Haghighi-Resume-ML.pdf", desktop: "Aryan-Haghighi-Resume-ML.pdf", page: "letter", photo: false, cv: cvMl },
+  "ml-a4": { file: "cv-ml-a4.pdf", name: "Aryan-Haghighi-CV-ML.pdf", desktop: "Aryan-Haghighi-CV-ML.pdf", page: "A4", photo: true, cv: cvMl },
 };
 
 const assetFiles = [
@@ -46,6 +52,7 @@ function item(it) {
  */
 export function printHtml(variant, { assets = new URL("./", import.meta.url).href, phone } = {}) {
   const v = variants[variant];
+  const cv = v.cv;
   const font = (file, weight, format) =>
     `@font-face { font-family: "${format === "woff2" ? "Gloock" : "Hanken Grotesk"}"; src: url("${assets}fonts/${file}") format("${format === "woff2" ? "woff2" : "truetype"}"); font-weight: ${weight}; }`;
   return `<!doctype html>
