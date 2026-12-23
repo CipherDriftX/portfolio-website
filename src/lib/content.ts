@@ -107,6 +107,8 @@ export async function siteContent() {
     { id: "contact", label: "Contact", href: "/contact/" },
     // The topic hubs (src/data/site.ts launch): footer and home links.
     ...(launch.mcpServers ? [{ id: "mcp-servers", label: "MCP servers", href: "/mcp-servers/", bar: false as const }] : []),
+    // What the site counts and keeps: footer only.
+    { id: "privacy", label: "Privacy", href: "/privacy/", bar: false as const },
   ];
   return {
     live,

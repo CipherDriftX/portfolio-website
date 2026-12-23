@@ -28,11 +28,16 @@ const others = all.filter((o) => o.id !== entry.id);
 const more = [...others.filter((o) => o.data.lane === p.lane), ...others.filter((o) => o.data.lane !== p.lane)];
 
 const company = p.context === site.bio.company.name ? site.bio.company : undefined;
+// The meta description: the card line, plus the name when it still fits in
+// 160 characters, so short lines reach a useful length and name searches
+// see whose project it is.
+const byline = ` By ${site.name}, AI engineer.`;
+const metaDescription = p.line.length + byline.length <= 160 ? p.line + byline : p.line;
 ---
 
 <Page
   title={`${p.name} · ${site.name}`}
-  description={p.line}
+  description={metaDescription}
   path={path}
   back={{ href: "/work/", label: "All work" }}
   draft={p.draft}

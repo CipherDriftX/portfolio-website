@@ -38,7 +38,8 @@ const description = `CV of ${site.name}, AI engineer in Istanbul: production age
     mainEntity: { "@id": personId },
     dateModified: cv.updated,
     associatedMedia: pdfs.map((p) => ({
-      "@type": "DigitalDocument",
+      // schema.org wants a MediaObject here (DigitalDocument failed the validator).
+      "@type": "MediaObject",
       name: `${site.name}, CV (${p.label})`,
       encodingFormat: "application/pdf",
       url: `${site.url}${p.href}`,

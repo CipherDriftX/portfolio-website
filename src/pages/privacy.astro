@@ -1,0 +1,51 @@
+---
+// /privacy/: what this site counts and what it keeps. Short and plain, and
+// true to the code: Base.astro (Vercel Web Analytics, Speed Insights) and
+// src/components/Funnel.astro (the funnel steps).
+import Page from "../layouts/Page.astro";
+import { site } from "../data/site";
+import { personId } from "../lib/schema";
+
+const description = `What ${site.name}'s website counts and keeps: no cookies, no ads, cookieless page view counts, and email used only to reply.`;
+---
+
+<Page
+  title={`Privacy · ${site.name}`}
+  description={description}
+  path="/privacy/"
+  schema={{ "@type": "WebPage", about: { "@id": personId } }}
+  breadcrumbs={[
+    { name: site.name, path: "/" },
+    { name: "Privacy", path: "/privacy/" },
+  ]}
+>
+  <h1 class="page-title">Privacy</h1>
+  <div class="text">
+    <p>This site sets no cookies, shows no ads and has no forms.</p>
+    <p>
+      Page views are counted with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>,
+      which sets no cookies: a visitor is counted by a hash of the request that is thrown away after 24 hours, never
+      tied to an IP address. The count includes which page was opened, the country, the device type and the
+      site you came from. Clicks on the email, Copy, LinkedIn, GitHub, X and CV links, and how far the home page was
+      read, are counted the same way.
+    </p>
+    <p>
+      <a href="https://vercel.com/docs/speed-insights/privacy-policy">Vercel Speed Insights</a> measures how fast pages
+      load for real visitors.
+    </p>
+    <p>
+      If you email me, I use your address and message only to reply to you. To ask what I hold or to have it deleted,
+      write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+  </div>
+</Page>
+
+<style>
+  .text {
+    display: grid;
+    gap: 1rem;
+    max-width: 62ch;
+    margin-block-start: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  }
+</style>
