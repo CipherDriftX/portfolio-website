@@ -42,6 +42,12 @@ export const site = {
   description:
     "Aryan Haghighi is an AI engineer who ships AI agents into production, with evals that prove they work, and builds the tools that keep agents safe.",
   drone: "Building autonomous drones.",
+  // The next step, said once on the hero, the page footer and /contact/.
+  // Same terms as the outreach emails: full-time or contract, remote.
+  available: "Open to full-time or contract work, remote. Email me with what you're building.",
+  // Prefilled subject on the email link, so mail from the site stands out in
+  // the inbox (and can be counted). The sender can change it.
+  emailSubject: "From aryanhaghighi.com",
   offer:
     "I start with a two-week fixed-price build: one working agent in your stack, with the evals to prove it. If it works, we go month to month.",
   // What search engines and AI answers should link to the name (Person knowsAbout).
