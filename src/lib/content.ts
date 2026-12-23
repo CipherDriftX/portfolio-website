@@ -41,8 +41,9 @@ export async function about() {
   return (await getCollection("about", keep))[0];
 }
 
-// Work, Case studies and Notes always render; with no live entries they show
-// one placeholder line until the owner adds files. Reviews render only with a
+// Work, Case studies and Notes always render in dev; with no live entries they
+// show one placeholder line until the owner adds files (production hides the
+// placeholder strip, see src/pages/index.astro). Reviews render only with a
 // real, permitted review. In dev, drafts show so the owner can see the spots.
 export const minimum = { reviews: 1 } as const;
 export const enough = (count: number, min: number) => (showDrafts ? count > 0 : count >= min);
