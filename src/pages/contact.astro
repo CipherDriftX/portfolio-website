@@ -22,7 +22,10 @@ const description = `How to reach ${site.name}, AI engineer: email ${site.email}
 >
   <h1 class="page-title">Contact</h1>
   <div class="grid">
-    <ContactLinks label="Contact" class="reach" />
+    <div class="reach-block">
+      <p class="available">{site.available}</p>
+      <ContactLinks label="Contact" class="reach" />
+    </div>
     <section class="how" aria-labelledby="how-title">
       <h2 id="how-title">How I work</h2>
       <p class="offer plate">{site.offer}</p>
@@ -35,6 +38,13 @@ const description = `How to reach ${site.name}, AI engineer: email ${site.email}
     display: grid;
     gap: clamp(3rem, 2rem + 3vw, 5rem);
     margin-block-start: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  .available {
+    max-width: 40ch;
+    margin-block-end: 0.75rem;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    text-wrap: balance;
   }
 
   /* The links at reading size: the email is the way in. */

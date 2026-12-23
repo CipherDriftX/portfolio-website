@@ -9,15 +9,22 @@ interface Props {
   class?: string;
 }
 const { label, class: className } = Astro.props;
+// The subject is prefilled so mail from the site is easy to spot; the sender
+// can change it. Copy is for people with no mail app set up: a mailto link
+// does nothing for them.
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.emailSubject)}`;
 ---
 
 <nav aria-label={label} class:list={["contact-links", className]}>
   <ul role="list">
-    <li>
-      <a href={`mailto:${site.email}`}>
+    <li class="email">
+      <a href={mailto}>
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"></path></svg>
         <span>{site.email}</span>
       </a>
+      <button type="button" class="copy" data-go="email-copy" data-copy={site.email} aria-label={`Copy ${site.email}`}>
+        Copy
+      </button>
     </li>
     <li>
       <a href={site.links.linkedin} rel="me">
@@ -39,6 +46,30 @@ const { label, class: className } = Astro.props;
     </li>
   </ul>
 </nav>
+
+<script>
+  // Copy the address; if the browser refuses, select it so Ctrl+C works.
+  for (const b of document.querySelectorAll<HTMLButtonElement>("button.copy[data-copy]")) {
+    b.addEventListener("click", async () => {
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? "");
+        ok = true;
+      } catch {
+        const text = b.previousElementSibling?.querySelector("span");
+        const sel = window.getSelection();
+        if (text && sel) {
+          const r = document.createRange();
+          r.selectNodeContents(text);
+          sel.removeAllRanges();
+          sel.addRange(r);
+        }
+      }
+      b.textContent = ok ? "Copied" : "Selected";
+      window.setTimeout(() => (b.textContent = "Copy"), 2000);
+    });
+  }
+</script>
 
 <style>
   /* Narrow: the email on its own row, LinkedIn, GitHub and X together below.
@@ -90,5 +121,33 @@ const { label, class: className } = Astro.props;
 
   .contact-links a:hover svg {
     fill: var(--amber);
+  }
+
+  .email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  /* Quiet next to the address: a text button with the same tap height. */
+  .copy {
+    min-height: 2.75rem;
+    min-width: 4.5rem;
+    padding-inline: 0.75rem;
+    font: inherit;
+    font-size: 0.8125em;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 120ms ease-out, border-color 120ms ease-out;
+  }
+
+  .copy:hover {
+    color: var(--amber);
+    border-color: var(--amber);
   }
 </style>
