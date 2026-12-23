@@ -223,7 +223,9 @@ const code = projects
   }
 
   {
-    soon.length > 0 && (
+    // Owner order 2026-12-23: no "go here soon" lines for visitors. The strip
+    // shows in dev only, so the empty spots stay visible while writing.
+    import.meta.env.DEV && soon.length > 0 && (
       <div class="soon frame">
         {soon.map((id) => (
           <section id={id} class="soon-item" aria-labelledby={`${id}-title`}>

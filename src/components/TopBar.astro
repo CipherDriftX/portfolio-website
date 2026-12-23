@@ -12,8 +12,10 @@ const sections = Astro.props.sections.filter((s) => s.bar !== false);
 // The link for the page you are on, or the section it sits in (/work/wyatt/
 // is in Work).
 const here = (href: string) => !href.includes("#") && (path === href || path.startsWith(href));
-// Phones keep the first two pages and Contact; the rest are in the footer.
-const phoneHidden = (s: { id: string }, i: number) => s.id !== "contact" && i >= 2;
+// Phones keep Work, About, CV and Contact (what a hiring manager opens);
+// any other page is in the footer. Four short labels fit a 320px screen.
+const phoneKeep = new Set(["work", "about", "cv", "contact"]);
+const phoneHidden = (s: { id: string }, _i: number) => !phoneKeep.has(s.id);
 ---
 
 <header class="bar">
