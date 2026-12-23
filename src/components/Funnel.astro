@@ -1,0 +1,63 @@
+---
+// The visitor funnel, measured with Vercel Web Analytics alone (no cookies,
+// no new script). The Hobby plan drops custom events, so each step is sent
+// as one extra page view with its own path:
+//   /_go/<what>     a click on the email, copy-email, LinkedIn, GitHub, X or a CV PDF
+//   /_seen/<id>     a home page section that came into view (work, about, contact)
+// Each path is sent once per page load. Real page counts leave these out with
+// the filter `NOT requestPath:/_*`; scripts/funnel.mjs prints the funnel.
+---
+
+<script is:inline>
+  (() => {
+    // Vercel's own queue snippet: calls made before its script loads wait in vaq.
+    window.va =
+      window.va ||
+      function () {
+        (window.vaq = window.vaq || []).push(arguments);
+      };
+    const sent = new Set();
+    const once = (p) => {
+      if (sent.has(p)) return;
+      sent.add(p);
+      try {
+        window.va("pageview", { route: p, path: p });
+      } catch {}
+    };
+    const kind = (a) => {
+      const h = a.getAttribute("href") || "";
+      if (h.startsWith("mailto:")) return "email";
+      if (/linkedin\.com/.test(h)) return "linkedin";
+      if (/github\.com/.test(h)) return "github";
+      if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) return "x";
+      if (/\.pdf(\?|#|$)/.test(h)) return "cv-pdf";
+      return null;
+    };
+    const onClick = (e) => {
+      const el = e.target instanceof Element ? e.target.closest("a, [data-go]") : null;
+      if (!el) return;
+      const k = el.getAttribute("data-go") || (el.tagName === "A" ? kind(el) : null);
+      if (k) once("/_go/" + k);
+    };
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("auxclick", onClick, true);
+
+    if (location.pathname === "/" && "IntersectionObserver" in window) {
+      // A section counts as seen once its top passes 60% of the screen height.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const x of entries) {
+            if (!x.isIntersecting) continue;
+            once("/_seen/" + x.target.id);
+            io.unobserve(x.target);
+          }
+        },
+        { rootMargin: "0px 0px -40% 0px" },
+      );
+      for (const id of ["work", "about", "contact"]) {
+        const n = document.getElementById(id);
+        if (n) io.observe(n);
+      }
+    }
+  })();
+</script>

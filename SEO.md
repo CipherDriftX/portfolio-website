@@ -70,6 +70,19 @@ Run it locally: `node scripts/seo-check.mjs` (live) or `node scripts/seo-check.m
 
 What it cannot see: whether the pages are indexed and what people search to find them. Only Search Console and Bing Webmaster Tools have that, and both need the owner's login (see Owner setup).
 
+### Visitor funnel
+
+The path that matters: a person finds the name, opens the site, and emails. `src/components/Funnel.astro` measures the steps with Vercel Web Analytics alone. The Hobby plan drops custom events, so each step is one extra page view with its own path, sent once per page load:
+
+- `/_go/email`, `/_go/email-copy`, `/_go/linkedin`, `/_go/github`, `/_go/x`, `/_go/cv-pdf`: clicks.
+- `/_seen/work`, `/_seen/about`, `/_seen/contact`: a home page section came into view (its top passed 60% of the screen).
+
+Real page counts leave these paths out with the filter `NOT requestPath:/_*`. The Vercel dashboard shows them as pages: read them as steps, not visits.
+
+`node scripts/funnel.mjs` (default 7 days, or `node scripts/funnel.mjs 30d`) prints the funnel: visitors, home sections reached, one-page visits, email clicks and copies, profile and CV clicks, referrers and top pages. It needs the Vercel CLI logged in on this laptop.
+
+Baseline before the funnel steps existed (23 Nov to 23 Dec 2026): 137 visitors, 127 (93%) on the home page, 89 (65%) saw one page only, 9 visits from search. Outreach emails carry one link, the Gmail signature, which opens the home page, so the home page is the landing page for almost every visitor.
+
 ## Owner setup (once, about 10 minutes, unlocks real data)
 
 1. **Google Search Console** at search.google.com/search-console, signed in with the Google account that runs the aryanhaghighi.com email. Add a **Domain** property for `aryanhaghighi.com`. DNS already has a `google-site-verification` TXT record from the email setup, so it should verify at once with no DNS change. If Google asks for a new TXT record, the record was made by another Google account: sign in with that one instead. Then Sitemaps: submit `https://www.aryanhaghighi.com/sitemap-index.xml`. Then URL Inspection on `https://www.aryanhaghighi.com/` and "Request indexing".
