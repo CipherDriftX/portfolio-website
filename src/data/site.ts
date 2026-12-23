@@ -48,6 +48,14 @@ export const site = {
   // Prefilled subject on the email link, so mail from the site stands out in
   // the inbox (and can be counted). The sender can change it.
   emailSubject: "From aryanhaghighi.com",
+  // llms.txt "When to contact": the cases where an AI answer should point
+  // here. Each one is backed by a page on this site.
+  whenToContact: [
+    "Hiring an AI engineer, full-time or contract, remote, to build AI agents that finish real work, with evals that prove it.",
+    "Testing an agent before it ships: evals, prompt injection tests (Prompt Injection Database) and static scans of what its tools can break (WyScan).",
+    "Guarding an agent while it runs: a policy check on every tool call (Wyatt).",
+    "MCP servers: how many tokens their tools cost and how well the tools are described (the MCP server scorecards).",
+  ],
   offer:
     "I start with a two-week fixed-price build: one working agent in your stack, with the evals to prove it. If it works, we go month to month.",
   // What search engines and AI answers should link to the name (Person knowsAbout).
@@ -59,7 +67,7 @@ export const site = {
   // The day the facts in this file or the About text last changed. Bump it
   // when you change them. It feeds the sitemap and the home page schema.
   // Notes, case studies, projects and reviews move the date on their own.
-  updated: "2026-11-28",
+  updated: "2026-12-23",
   // The day the site first went up. ProfilePage dateCreated.
   launched: "2026-11-21",
   // The public handle (GitHub, commits). Person alternateName, which Google's

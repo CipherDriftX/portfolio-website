@@ -11,7 +11,8 @@ import { personSchema } from "../lib/schema";
 
 const entry = await about();
 const AboutBody = entry ? (await render(entry)).Content : null;
-const description = `${site.name} (${site.handle} on GitHub) is an AI engineer in Istanbul. He studies at ${site.bio.school.name}, builds AI agents and evals, and founded ${site.bio.company.name}, where he built agent safety tools.`;
+// 70 to 160 characters (SEO.md): the name first, then the facts that tell him apart.
+const description = `${site.name} (${site.handle}) is an AI engineer in Istanbul who builds AI agents and evals. He studies at ${site.bio.school.name} and founded ${site.bio.company.name}.`;
 const crop = (ext: string) => [480, 720, 960].map((w) => `/photo/aryan-haghighi-phone-${w}.${ext} ${w}w`).join(", ");
 const sizes = "(min-width: 64rem) min(34vw, 30rem), 100vw";
 const handle = (url: string) => url.replace(/^https?:\/\/(www\.)?[^/]+\//, "").replace(/\/$/, "");

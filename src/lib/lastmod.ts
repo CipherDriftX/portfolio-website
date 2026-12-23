@@ -61,7 +61,7 @@ export function lastmodFor(path: string): string | undefined {
   if (p === "/work/") return [...Object.values(liveDates("work")), ...Object.values(liveDates("projects"))].sort().at(-1);
   // The About text and the contact details live in site.ts and about.md,
   // which move site.updated.
-  if (p === "/about/" || p === "/contact/") return site.updated;
+  if (p === "/about/" || p === "/contact/" || p === "/privacy/") return site.updated;
   if (p === "/cv/") return cv.updated;
   // /mcp-servers/...: the date the servers were checked (the data file).
   if (p.startsWith("/mcp-servers/")) return mcpDate();
