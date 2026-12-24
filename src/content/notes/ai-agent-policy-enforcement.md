@@ -1,12 +1,15 @@
 ---
 title: "AI agent policy enforcement, outside the agent"
 date: 2026-12-23
-summary: "Wyatt checks every AI agent tool call against a policy from outside the agent, so a prompt-injected agent has nothing to skip. Design, attacks, numbers."
+updated: 2026-12-24
+summary: "The first design of Wyatt, a daemon: it checks every AI agent tool call from outside, so an injected agent has nothing to skip. Attacks and numbers."
 tags: ["agent safety"]
 draft: false
 ---
 
-Policy enforcement for an AI agent only holds if the check sits where the agent cannot reach it. If the agent holds the API keys and file access its tools need, a prompt injection can make it call the tool directly and skip the check. So in [Wyatt](https://github.com/plarix-ai/wyatt), the daemon I built for this, the agent holds nothing. It asks the daemon to use a tool. The daemon decides the call from a policy file, runs the tool itself in a sandbox, removes secrets from the output and writes a signed record of what happened.
+> This is the first design of Wyatt, a daemon you can still run from the tag [v1.0.0-beta](https://github.com/plarix-ai/wyatt/tree/v1.0.0-beta). Version 1.0 replaced it with hooks and a sandbox, and most of the commands below don't work there. What Wyatt does now: [hide API keys from Claude Code and still run your app](/notes/hide-api-keys-from-claude-code/).
+
+Policy enforcement for an AI agent only holds if the check sits where the agent cannot reach it. If the agent holds the API keys and file access its tools need, a prompt injection can make it call the tool directly and skip the check. So in the first version of [Wyatt](https://github.com/plarix-ai/wyatt/tree/v1.0.0-beta), the daemon I built for this, the agent holds nothing. It asks the daemon to use a tool. The daemon decides the call from a policy file, runs the tool itself in a sandbox, removes secrets from the output and writes a signed record of what happened.
 
 ## The agent has nothing to skip the check with
 
@@ -81,4 +84,4 @@ Tools your own code runs (the `delegate` and `mcp` drivers) still get the policy
 
 It protects one host. Microsoft's Agent Governance Toolkit covers far more ground: fleets of agents in many languages, trust between agents, compliance mappings. It runs inside the agent's process, and its own [limitations page](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/LIMITATIONS.md) lists it as "application-layer middleware", not "OS kernel / hardware isolation". The two can work together: the toolkit across the fleet, Wyatt under it on each host.
 
-The policy reference, the threat model and everything Wyatt does not do are in the [repo](https://github.com/plarix-ai/wyatt), in `docs/POLICY.md`, `docs/DESIGN.md` and `docs/LIMITATIONS.md`.
+The policy reference, the threat model and everything Wyatt does not do are in the [repo at that tag](https://github.com/plarix-ai/wyatt/tree/v1.0.0-beta), in `docs/POLICY.md`, `docs/DESIGN.md` and `docs/LIMITATIONS.md`.

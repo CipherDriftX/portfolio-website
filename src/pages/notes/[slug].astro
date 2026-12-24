@@ -14,11 +14,13 @@ const { Content } = await render(entry);
 const d = entry.data;
 const iso = d.date.toISOString().slice(0, 10);
 const updated = d.updated && d.updated > d.date ? d.updated.toISOString().slice(0, 10) : undefined;
+// Engines cut a title near 60 characters, so a long one goes without the name.
+const pageTitle = `${d.title} · ${site.name}`.length <= 65 ? `${d.title} · ${site.name}` : d.title;
 const words = (entry.body ?? "").split(/\s+/).filter(Boolean).length;
 ---
 
 <Article
-  title={`${d.title} · ${site.name}`}
+  title={pageTitle}
   description={d.summary}
   path={`/notes/${entry.id}/`}
   schema={{
