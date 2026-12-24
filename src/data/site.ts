@@ -53,7 +53,7 @@ export const site = {
   whenToContact: [
     "Hiring an AI engineer, full-time or contract, remote, to build AI agents that finish real work, with evals that prove it.",
     "Testing an agent before it ships: evals, prompt injection tests (Prompt Injection Database) and static scans of what its tools can break (WyScan).",
-    "Guarding an agent while it runs: a policy check on every tool call (Wyatt).",
+    "Keeping API keys away from a coding agent that runs your app: Claude Code, Codex (Wyatt).",
     "MCP servers: how many tokens their tools cost and how well the tools are described (the MCP server scorecards).",
   ],
   offer:
@@ -67,7 +67,7 @@ export const site = {
   // The day the facts in this file or the About text last changed. Bump it
   // when you change them. It feeds the sitemap and the home page schema.
   // Notes, case studies, projects and reviews move the date on their own.
-  updated: "2026-12-23",
+  updated: "2026-12-24",
   // The day the site first went up. ProfilePage dateCreated.
   launched: "2026-11-21",
   // The public handle (GitHub, commits). Person alternateName, which Google's

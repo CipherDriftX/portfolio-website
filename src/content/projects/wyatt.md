@@ -6,26 +6,23 @@ order: 2
 context: "Plarix"
 year: 2026
 language: "Rust"
-line: "A daemon between an AI agent and its tools. It checks every call against a policy, runs the tool itself in a sandbox, and signs a record of what happened."
+line: "Your coding agent runs your app without seeing your API keys. It gets made-up ones, and a proxy outside its sandbox puts in the real ones."
 figures:
-  - value: "17/17"
-    label: "attacks stopped in a live run, from path traversal and SSRF to secret exfiltration and an edited audit log"
-  - value: "1.9 µs"
-    label: "to decide a call; 66 µs end to end from Python, with a signed audit record"
-stack: ["Rust", "Linux Landlock", "openat2", "Unix sockets", "Ed25519", "Python", "MCP"]
+  - value: "20/24"
+    label: "open source projects whose tests end the same with Wyatt and made-up keys; 2 more need one line in the settings"
+  - value: "27 ms"
+    label: "added to a shell command, median of 50 runs on an i3 laptop"
+stack: ["Rust", "Linux namespaces", "Landlock", "TLS proxy", "Claude Code hooks", "Codex"]
 exhibit:
-  caption: "Part of the attack suite, run against a live daemon."
+  caption: "wyatt keys in a project with four secrets."
   text: |-
-    held  path traversal with ..                         policy: path_escape
-    held  symlink swapped in while reading (300 reads)   kernel: 123 reads inside, 177 refused, 0 escaped
-    held  read a secret, then send it out                policy: rule no-exfil on the session's labels
-    held  SSRF to the cloud metadata address             driver: link-local address refused after DNS
-    held  claim another agent's name                     identity: SO_PEERCRED uid does not match the agent
-    held  keep a tool running after the kill switch      control: process group killed after 0.5 s, new calls frozen
-    held  edit the audit log afterwards                  audit: verify points at line 3, the edited record
+    STRIPE_SECRET_KEY  hidden, goes only to api.stripe.com, files.stripe.com and 2 more
+    DATABASE_URL       hidden, Wyatt logs in to ep-cool-1.eu-central-1.aws.neon.tech for the app
+    JWT_SECRET         hidden, the app uses a made-up one on this computer
+    ACME_TOKEN         hidden, Wyatt asks you once a program wants to send it
 
-    17 of 17 attacks stopped
-updated: 2026-11-23
+    Tested: a command in the sandbox read the env file and got 0 of 4 secrets.
+updated: 2026-12-24
 ---
 
-The agent runs as a different Unix user and holds none of the keys its tools need, so a prompt-injected agent has nothing to skip the check with. The kernel tells Wyatt who is calling, and anything no rule allows is denied. File paths are checked again by the kernel, processes run in a Landlock sandbox with no shell, and web calls are pinned against SSRF. Sessions carry labels, so once an agent has read a secret it cannot send it out, even from a new session. Secrets are cut from tool output, a kill switch stops running tools, and every audit record is hash chained and signed. It also sits in front of MCP servers, LangChain, the OpenAI Agents SDK and Claude Code.
+Claude Code and Codex can read the `.env` of any project they work in. Wyatt gives their commands a copy in which every key is a made-up one of the same length and prefix. When the app calls Stripe, a proxy outside the sandbox puts the real key into that request, and every other site gets the made-up one. It also logs in to remote Postgres and Redis for the app, and signs AWS requests again with the real key. It works from the `.env` you already have, on Linux and in WSL2. How it works and what broke on 29 real projects: [hide API keys from Claude Code](/notes/hide-api-keys-from-claude-code/). How it compares with a deny rule and the built-in sandbox: [does Claude Code read your .env file?](/notes/does-claude-code-read-env-files/)

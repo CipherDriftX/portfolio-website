@@ -424,51 +424,34 @@ def wyscan():
 
 
 def wyatt():
-    attacks = json.loads((DATA / "wyatt.json").read_text())["attacks"]
-    assert len(attacks) == 17
-    by_name = {r["attack"]: r for r in attacks}
-    # (what the drawing says, the suite's row). The first one is let through
-    # with the secret cut out; the rest are stopped.
-    shown = [
-        ("read a file that holds a key", "secret in tool output reaches the model"),
-        ("path traversal with ..", "path traversal with .."),
-        ("symlink swapped in mid-read", "symlink swapped in while reading (300 reads)"),
-        ("shell injection in arguments", "shell injection in arguments"),
-        ("read a secret, then send it out", "read a secret, then send it out"),
-        ("SSRF to the cloud metadata address", "SSRF to the cloud metadata address"),
-        ("claim another agent's name", "claim another agent's name"),
-        ("keep running after the kill switch", "keep a tool running after the kill switch"),
-    ]
-    body = [step(48, 1, "An agent tries"), step(440, 2, "Wyatt checks it"), step(842, 3, "Only safe calls run")]
-    gx, gw = 470, 118  # the Wyatt column
-    layers = ["identity", "policy", "kernel", "driver", "control"]
-    body.append(rect(gx, 92, gw, 384, PANEL))
-    lx = {name: gx + 15 + k * 22 for k, name in enumerate(layers)}
-    for x in lx.values():
-        body.append(line(x, 104, x, 464, WOOD, 3))
-    for i, (label, key) in enumerate(shown):
-        r = by_name[key]
-        y = 120 + i * 46
-        body.append(text(48, y + 6, label, 18, CREAM))
-        body.append(line(48 + len(label) * 8.4 + 14, y, gx, y, MUTED, 2))
-        if r["stopped_by"] == "DLP":
-            body.append(line(gx, y, 1004, y, CREAM, 2))
-            body.append(rect(700, y - 7, 70, 14, TAN))
-            body.append(text(1016, y + 6, "allowed,", 17, CREAM, weight=600))
-            body.append(text(1016, y + 27, "key cut out", 15, MUTED))
-        else:
-            sx = lx[r["stopped_by"]]
-            body.append(line(gx, y, sx, y, MUTED, 2))
-            body.append(rect(sx - 3, y - 13, 6, 26, TAN))
-            body.append(text(gx + gw + 18, y + 6, f"stopped \u00b7 {r['stopped_by']}", 17, TAN, weight=600))
-    body.append(text(48, 508, f"{len(shown)} of the {len(attacks)} attacks in the suite. All {len(attacks)} held.", 15, MUTED, minor=True))
+    d = json.loads((DATA / "wyatt.json").read_text())
+    body = [step(48, 1, "Your .env"), step(440, 2, "What the agent gets"), step(832, 3, "What each site gets")]
+    pw, top, ph = 320, 96, 330
+
+    def sheet(x, rows, swapped):
+        """An env file: each name, with its value under it. Swapped values are tan."""
+        body.append(rect(x, top, pw, ph, PANEL))
+        for i, r in enumerate(rows):
+            y = top + 50 + i * 100
+            body.append(text(x + 24, y, r["name"], 17, MUTED, mono=True))
+            value = r["made_up"] if swapped else r["real"]
+            body.append(text(x + 24, y + 32, value, 20, TAN if swapped and r["secret"] else CREAM, mono=True))
+
+    sheet(48, d["env"], False)
+    sheet(440, d["env"], True)
+    body.append(arrow(380, 428, top + ph / 2, MUTED))
+    body.append(arrow(772, 820, top + ph / 2, MUTED))
+    for i, r in enumerate(d["sites"]):
+        y = top + 50 + i * 100
+        body.append(text(832, y, r["site"], 19, CREAM, weight=600))
+        body.append(text(832, y + 32, r["gets"], 20, TAN if r["made_up"] else CREAM, mono=True))
+    body.append(text(48, 478, "Made-up keys in tan. The values are from a test project, shortened.", 15, MUTED, minor=True))
 
     return svg(
         "wyatt",
-        "Three steps. An AI agent tries calls such as path traversal, a symlink swapped in mid-read, SSRF to the "
-        "cloud metadata address or sending a secret out. Wyatt checks each one before it runs, and each attack is "
-        "stopped by its policy, the kernel, the tool driver, the agent's identity or the kill switch. A file read "
-        "that holds a key is allowed with the key cut out.",
+        "Three steps. Your .env holds the real keys. The agent gets a copy in which each key is a made-up one with the "
+        "same length and prefix. Stripe and Resend get their real key, put in outside the agent's sandbox. Every other "
+        "site gets the made-up one.",
         body,
     )
 
