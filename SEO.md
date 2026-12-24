@@ -5,7 +5,7 @@ Notes for search engines and AI answers. Not deployed (see `.vercelignore`).
 ## Fixed words
 
 - Name: always **Aryan Haghighi** in full.
-- The 3 keywords, from 2026-11-27: **MCP servers**, **agent evals**, **RL environments** (always "for LLM agents", never bare: "rl environment" alone is a services company in Bakersfield). Every new page, note, repo and post is about one of them. Agent safety is parked: no new pages for it.
+- The 3 keywords, from 2026-11-27: **MCP servers**, **agent evals**, **RL environments** (always "for LLM agents", never bare: "rl environment" alone is a services company in Bakersfield). Every new page, note, repo and post is about one of them. Agent safety was parked until 2026-12-24, when the owner asked for notes on Wyatt: one lane is open, **keys and coding agents** (below). Nothing else on agent safety.
 - The head phrase moves only after its proof is live, and LinkedIn, GitHub and the title tag move together:
 
 | Step | Trigger | Home title | `knowsAbout` |
@@ -42,6 +42,12 @@ Source: Google, DuckDuckGo and Bing autocomplete, US English, 2026-11-27. Autoco
 - Buyers and jobs: rl environments companies / rl environment as a service / rl environment jobs → `/rl-environments/` + LinkedIn
 - Tools: verifiers rl library / openenv github / openenv vs harbor → env READMEs + a note
 - Rewards: reward function for llm agent / llm verifier → a note on graders and reward hacking
+
+**Keys and coding agents** (Google autocomplete, US English, 2026-12-24)
+- Question: does claude code read .env files / can claude code read .env files / claude code deny read .env / prevent claude code from reading .env / claude code ignore .env → `/notes/does-claude-code-read-env-files/`
+- How-to: how to hide api keys from claude code / hide .env from claude code / hide .env from codex / claude code api key security → `/notes/hide-api-keys-from-claude-code/`
+- The tool: `/work/wyatt/` links both notes, and both link the repo.
+- Skip: "secrets management for ai agents" has no more specific phrases, and vendors own it.
 
 **Name**
 - "aryan haghighi" has no autocomplete entry on any engine. Nobody searches the name yet, so the job is to own its first page when they do.
